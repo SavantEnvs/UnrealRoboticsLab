@@ -1,0 +1,21 @@
+<mujoco model="urlab_include_test">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <worldbody>
+    <site name="anchor" pos="0 0 2.3"/>
+    <include file="arm_inc.xml"/>
+    <body name="box" pos="0 5 1">
+      <freejoint name="box_free"/>
+      <geom type="box" size="0.1 0.1 0.1" mass="1"/>
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="ten" limited="true" range="0 1">
+      <site site="anchor"/>
+      <site site="tip"/>
+    </spatial>
+  </tendon>
+  <actuator>
+    <muscle name="mus" tendon="ten" lengthrange="0.1 1" force="100"/>
+    <motor name="mot" joint="arm_j" gear="2"/>
+  </actuator>
+</mujoco>

@@ -1,0 +1,10 @@
+<mujocoinclude>
+  <body name="arm" pos="0 0 2">
+    <joint name="arm_j" type="hinge" axis="0 1 0" range="-1 1"/>
+    <geom type="capsule" fromto="0 0 0 0.3 0 0" size="0.02" mass="1"/>
+    <site name="tip" pos="0.3 0 0"/>
+    <body name="link" pos="0.3 0 0">
+      <geom type="box" size="0.05 0.05 0.05" mass="1"/>
+    </body>
+  </body>
+</mujocoinclude>
